@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: auto-editor
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAX_UPLOAD_MB
+        value: "250"

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Auto Editor turns your gaming footage into a paced montage.">
+  <title>Auto Editor — Make every moment count</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 4.8v14.4L19 12 5 4.8Z" fill="currentColor"/></svg></span><span>auto<span class="brand-light">editor</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> VIDEO WORKSPACE <span class="version">BETA</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FOOTAGE, REIMAGINED</div>
+      <h1>Make every<br><span>moment count.</span></h1>
+      <p class="hero-copy">Turn long gaming sessions into a tight, paced montage. Upload your footage, choose your rhythm, and let Auto Editor handle the cuts.</p>
+      <div class="hero-pills"><span><i>✦</i> Fast montage creation</span><span><i>◈</i> YouTube-ready exports</span><span><i>↗</i> No software to install</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-head"><div><div class="section-kicker">01 / CREATE YOUR EDIT</div><h2>Editing workspace</h2></div><div class="secure-note"><span>●</span> PRIVATE SESSION</div></div>
+      <form id="editor-form">
+        <div class="upload-zone" id="drop-zone">
+          <input id="video" name="video" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,video/webm,.m4v" hidden>
+          <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="upload-text"><strong id="file-label">Drop your video here</strong><span id="file-sub">or <button type="button" class="text-button" id="browse">browse files</button></span></div>
+          <div class="upload-types">MP4 · MOV · MKV · WEBM <span>MAX 250 MB ON FREE HOST</span></div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-card">
+            <div class="card-heading"><span class="number">A</span><label for="duration">Target length</label></div>
+            <div class="duration-control"><input id="duration" name="duration" type="number" min="15" max="600" step="15" value="60"><span>SECONDS</span></div>
+            <p class="hint">Choose your final montage length.</p>
+          </div>
+          <div class="setting-card">
+            <div class="card-heading"><span class="number">B</span><label for="pace">Editing pace</label></div>
+            <select id="pace" name="pace"><option>Fast</option><option>Balanced</option><option>Chill</option></select>
+            <p class="hint">Fast: 5s cuts · Balanced: 8s · Chill: 12s</p>
+          </div>
+          <div class="setting-card">
+            <div class="card-heading"><span class="number">C</span><label for="ratio">Video format</label></div>
+            <select id="ratio" name="ratio"><option>Keep original</option><option>YouTube 16:9</option><option>Shorts 9:16</option></select>
+            <p class="hint">Choose the frame for your platform.</p>
+          </div>
+          <div class="setting-card">
+            <div class="card-heading"><span class="number">D</span><span>Finishing touches</span></div>
+            <label class="toggle-row"><span><b>Opening title</b><small>Show your title for 2 seconds</small></span><input type="checkbox" id="intro" name="intro" checked><i></i></label>
+            <label class="toggle-row"><span><b>Speed boost</b><small>Make selected clips 8% faster</small></span><input type="checkbox" id="speed" name="speed"><i></i></label>
+          </div>
+        </div>
+
+        <div class="title-field"><label for="title">OPENING TITLE <span>OPTIONAL · 100 CHARACTERS MAX</span></label><input id="title" name="title" maxlength="100" value="My Gaming Highlights" placeholder="My Gaming Highlights"></div>
+        <button class="create-button" id="create-button" type="submit"><span class="button-icon">✦</span><span id="button-label">Create my gaming edit</span><span class="button-arrow">↗</span></button>
+      </form>
+
+      <section class="progress-panel hidden" id="progress-panel">
+        <div class="progress-top"><div><div class="section-kicker">02 / RENDERING</div><h3 id="progress-title">Your edit is in progress</h3></div><strong id="progress-number">0%</strong></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div class="progress-bottom"><span class="spinner" id="spinner"></span><span id="progress-message">Preparing your footage…</span></div>
+        <div class="result-actions hidden" id="result-actions"><a class="download-button" id="download-link" href="#"><span>↓</span> Download finished video</a><button type="button" class="again-button" id="again">Create another edit</button></div>
+      </section>
+      <div class="notice"><span>ⓘ</span><p><b>What Auto Editor does:</b> It selects evenly spaced sections of your footage to create a paced montage. It does not currently detect kills, wins, or other game events using AI. Always review your export before sharing.</p></div>
+    </section>
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 4.8v14.4L19 12 5 4.8Z" fill="currentColor"/></svg></span><span>auto<span class="brand-light">editor</span></span></a><span>BUILT FOR THE NEXT HIGHLIGHT.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
